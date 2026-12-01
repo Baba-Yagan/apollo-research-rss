@@ -5,7 +5,7 @@
     <link>https://www.apolloresearch.ai/blog</link>
     <description>Posts from Apollo Research (apolloresearch.ai/blog). Unofficial feed generated from the public blog listing.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 01 Dec 2026 10:51:05 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 11:23:41 +0000</lastBuildDate>
     <atom:link href="https://www.apolloresearch.ai/blog" rel="self" type="application/rss+xml"/>
     <generator>apollo_blog_rss.py</generator>
     <item>

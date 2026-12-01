@@ -1,0 +1,47 @@
+name: Update Apollo Blog RSS
+
+on:
+  schedule:
+    - cron: '0 6 */2 * *'
+  workflow_dispatch:
+
+jobs:
+  update-rss:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
+
+    - name: Install dependencies
+      run: pip install -r requirements.txt
+
+    - name: Generate RSS feed
+      run: python3 apollo_blog_rss.py -o apollo_blog.xml
+
+    - name: Commit and push RSS update
+      run: |
+        git config --local user.email "action@localhost"
+        git config --local user.name "RSS Update Action"
+
+        TIMESTAMP=$(date +"%Y%m%d-%H%M%S")
+
+        git add apollo_blog.xml
+
+        if git diff --staged --quiet; then
+          echo "No changes to RSS feed"
+        else
+          git commit -m "Apollo blog RSS update: $TIMESTAMP"
+          git push origin main
+
+          echo "RSS feed updated and pushed to main branch"
+        fi
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
